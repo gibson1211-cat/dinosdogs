@@ -9,39 +9,14 @@
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap');
         
-        :root {
-            --navy: #1e3a5f;
-            --olive: #4a5d23;
-            --tan: #c4a484;
-        }
-        
         body {
             font-family: 'Inter', system_ui, sans-serif;
         }
-        
-        .heading-font {
-            font-family: 'Playfair Display', Georgia, serif;
-        }
 
         .hero-bg {
-            background: linear-gradient(rgba(30, 58, 95, 0.65), rgba(30, 58, 95, 0.75)), url('https://picsum.photos/id/1018/2000/1200');
+            background: linear-gradient(rgba(30, 58, 95, 0.55), rgba(30, 58, 95, 0.65)), url('https://picsum.photos/id/1016/2000/1200');
             background-size: cover;
             background-position: center;
-        }
-
-        .section-header {
-            position: relative;
-            display: inline-block;
-        }
-        
-        .section-header:after {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            left: 0;
-            width: 60px;
-            height: 3px;
-            background: #4a5d23;
         }
 
         .nav-link {
@@ -49,7 +24,7 @@
         }
         
         .nav-link:hover {
-            color: #4a5d23;
+            color: #1e3a5f;
             transform: translateY(-1px);
         }
 
@@ -77,10 +52,6 @@
         
         .merch-card:hover {
             transform: translateY(-5px);
-        }
-
-        .patriotic-accent {
-            color: #1e3a5f;
         }
     </style>
 </head>
@@ -131,7 +102,7 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero Section - Beach Theme -->
     <section class="hero-bg h-[100dvh] min-h-[620px] flex items-center relative">
         <div class="max-w-5xl mx-auto px-6 text-white">
             <div class="max-w-2xl">
@@ -144,7 +115,7 @@
                     Building better<br>family dogs.
                 </h1>
                 <p class="text-xl md:text-2xl text-white/90 max-w-md mb-8">
-                    Professional private training with a heart for families.
+                    Professional private training with a blue-collar work ethic and a heart for families.
                 </p>
                 
                 <div class="flex flex-col sm:flex-row gap-4">
@@ -187,7 +158,7 @@
                 <div class="prose prose-stone max-w-none text-[15px] leading-relaxed">
                     <p class="mb-5">Paul "Dino" brings decades of real-world experience training dogs — including police K9s and his own two German Shepherds.</p>
                     
-                    <p class="mb-5">A lifelong resident of Brigantine, Paul understands the value of hard work, discipline, and building strong relationships. His approach is straightforward, effective, and family-first.</p>
+                    <p class="mb-5">A lifelong resident of Brigantine and a dedicated public works employee, Paul understands the value of hard work, discipline, and building strong relationships. His approach is straightforward, effective, and family-first.</p>
                     
                     <p>He specializes in private training for puppies, obedience, and behavior correction — helping families raise confident, well-mannered dogs they can be proud of.</p>
                 </div>
@@ -206,7 +177,8 @@
             
             <div class="relative">
                 <div class="aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-stone-100">
-                    <img src="https://picsum.photos/id/1005/900/700" alt="Paul Dino with his German Shepherds" 
+                    <!-- Updated with your new photo of Paul -->
+                    <img src="images/paul-beach-cartoon.jpg" alt="Paul Dino with his German Shepherd - Dino's Dogs" 
                          class="w-full h-full object-cover">
                 </div>
                 <div class="absolute -bottom-5 -right-5 bg-white p-5 rounded-2xl shadow-xl border border-stone-100 max-w-[220px]">
@@ -230,7 +202,6 @@
             </div>
             
             <div class="grid md:grid-cols-3 gap-6">
-                <!-- Service 1 -->
                 <div class="service-card bg-white border border-stone-200 p-8 rounded-3xl">
                     <div class="w-14 h-14 bg-[#1e3a5f] rounded-2xl flex items-center justify-center mb-6">
                         <i class="fa-solid fa-paw text-white text-3xl"></i>
@@ -240,7 +211,6 @@
                     <div class="text-sm font-medium text-[#1e3a5f]">Private in-home sessions</div>
                 </div>
                 
-                <!-- Service 2 -->
                 <div class="service-card bg-white border border-stone-200 p-8 rounded-3xl">
                     <div class="w-14 h-14 bg-[#1e3a5f] rounded-2xl flex items-center justify-center mb-6">
                         <i class="fa-solid fa-graduation-cap text-white text-3xl"></i>
@@ -250,7 +220,6 @@
                     <div class="text-sm font-medium text-[#1e3a5f]">Custom programs for your dog</div>
                 </div>
                 
-                <!-- Service 3 -->
                 <div class="service-card bg-white border border-stone-200 p-8 rounded-3xl">
                     <div class="w-14 h-14 bg-[#1e3a5f] rounded-2xl flex items-center justify-center mb-6">
                         <i class="fa-solid fa-heart-pulse text-white text-3xl"></i>
@@ -278,14 +247,11 @@
                 <img src="https://picsum.photos/id/1005/600/600" alt="German Shepherd in grass" class="w-full h-full object-cover">
             </div>
             <div class="aspect-square rounded-3xl overflow-hidden shadow-md dog-photo">
-                <img src="https://picsum.photos/id/201/600/600" alt="Paul training dog" class="w-full h-full object-cover">
-            </div>
+                <img src="https://picsum.photos/id/201/600/600" alt="Paul training dog" class="w-full h-full object-cover"></div>
             <div class="aspect-square rounded-3xl overflow-hidden shadow-md dog-photo">
-                <img src="https://picsum.photos/id/1011/600/600" alt="Happy family with dog" class="w-full h-full object-cover">
-            </div>
+                <img src="https://picsum.photos/id/1011/600/600" alt="Happy family with dog" class="w-full h-full object-cover"></div>
             <div class="aspect-square rounded-3xl overflow-hidden shadow-md dog-photo">
-                <img src="https://picsum.photos/id/251/600/600" alt="German Shepherd close up" class="w-full h-full object-cover">
-            </div>
+                <img src="https://picsum.photos/id/251/600/600" alt="German Shepherd close up" class="w-full h-full object-cover"></div>
         </div>
         
         <p class="text-center text-sm text-stone-500 mt-6">Photos of Paul’s own dogs and happy client families coming soon.</p>
@@ -301,7 +267,6 @@
             </div>
             
             <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                <!-- Merch Item 1 -->
                 <div class="merch-card bg-white/10 backdrop-blur border border-white/20 rounded-3xl p-5">
                     <div class="aspect-square bg-white/10 rounded-2xl mb-5 flex items-center justify-center overflow-hidden">
                         <img src="https://picsum.photos/id/1060/400/400" alt="Olive hoodie" class="w-full h-full object-cover">
@@ -310,8 +275,7 @@
                     <div class="text-sm text-white/60">Premium heavyweight • Patriotic details</div>
                     <div class="mt-4 flex justify-between items-end">
                         <div class="font-mono text-xl font-semibold">$65</div>
-                        <button onclick="alert('Merch coming soon! Thank you for your interest.')" 
-                                class="text-xs px-4 py-2 bg-white text-[#1e3a5f] rounded-full font-semibold hover:bg-amber-50 transition">Coming Soon</button>
+                        <button onclick="alert('Merch coming soon! Thank you for your interest.')" class="text-xs px-4 py-2 bg-white text-[#1e3a5f] rounded-full font-semibold hover:bg-amber-50 transition">Coming Soon</button>
                     </div>
                 </div>
                 
@@ -323,8 +287,7 @@
                     <div class="text-sm text-white/60">Embroidered logo • Adjustable</div>
                     <div class="mt-4 flex justify-between items-end">
                         <div class="font-mono text-xl font-semibold">$28</div>
-                        <button onclick="alert('Merch coming soon! Thank you for your interest.')" 
-                                class="text-xs px-4 py-2 bg-white text-[#1e3a5f] rounded-full font-semibold hover:bg-amber-50 transition">Coming Soon</button>
+                        <button onclick="alert('Merch coming soon! Thank you for your interest.')" class="text-xs px-4 py-2 bg-white text-[#1e3a5f] rounded-full font-semibold hover:bg-amber-50 transition">Coming Soon</button>
                     </div>
                 </div>
                 
@@ -336,11 +299,9 @@
                     <div class="text-sm text-white/60">6ft • Reinforced hardware</div>
                     <div class="mt-4 flex justify-between items-end">
                         <div class="font-mono text-xl font-semibold">$42</div>
-                        <button onclick="alert('Merch coming soon! Thank you for your interest.')" 
-                                class="text-xs px-4 py-2 bg-white text-[#1e3a5f] rounded-full font-semibold hover:bg-amber-50 transition">Coming Soon</button>
+                        <button onclick="alert('Merch coming soon! Thank you for your interest.')" class="text-xs px-4 py-2 bg-white text-[#1e3a5f] rounded-full font-semibold hover:bg-amber-50 transition">Coming Soon</button>
                     </div>
                 </div>
-                
                 <div class="merch-card bg-white/10 backdrop-blur border border-white/20 rounded-3xl p-5">
                     <div class="aspect-square bg-white/10 rounded-2xl mb-5 flex items-center justify-center overflow-hidden">
                         <img src="https://picsum.photos/id/180/400/400" alt="T-shirt" class="w-full h-full object-cover">
@@ -349,8 +310,7 @@
                     <div class="text-sm text-white/60">Soft cotton • Subtle logo</div>
                     <div class="mt-4 flex justify-between items-end">
                         <div class="font-mono text-xl font-semibold">$32</div>
-                        <button onclick="alert('Merch coming soon! Thank you for your interest.')" 
-                                class="text-xs px-4 py-2 bg-white text-[#1e3a5f] rounded-full font-semibold hover:bg-amber-50 transition">Coming Soon</button>
+                        <button onclick="alert('Merch coming soon! Thank you for your interest.')" class="text-xs px-4 py-2 bg-white text-[#1e3a5f] rounded-full font-semibold hover:bg-amber-50 transition">Coming Soon</button>
                     </div>
                 </div>
             </div>
@@ -369,7 +329,6 @@
         
         <div class="bg-white border border-stone-200 rounded-3xl p-10 md:p-14 shadow-xl">
             <div class="grid md:grid-cols-5 gap-y-10">
-                <!-- Contact Info -->
                 <div class="md:col-span-2">
                     <div class="space-y-6">
                         <div>
@@ -393,7 +352,6 @@
                     </div>
                 </div>
                 
-                <!-- Form -->
                 <div class="md:col-span-3">
                     <form class="space-y-5" onsubmit="event.preventDefault(); alert('Thanks! Paul will call you within 24 hours.');">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -446,12 +404,10 @@
     </footer>
 
     <script>
-        // Tailwind script
         function initializeTailwind() {
             document.documentElement.style.setProperty('--accent', '#1e3a5f');
         }
         
-        // Mobile menu
         document.getElementById('mobile-menu-btn').addEventListener('click', function() {
             const menu = document.createElement('div');
             menu.className = 'fixed inset-0 bg-black/90 z-[100] flex flex-col p-8 text-white';
@@ -472,12 +428,10 @@
                 </div>
             `;
             document.body.appendChild(menu);
-            
             menu.querySelector('button').onclick = () => menu.remove();
             menu.querySelectorAll('a').forEach(a => a.onclick = () => menu.remove());
         });
         
-        // Smooth scroll
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 const target = document.querySelector(this.getAttribute('href'));
@@ -488,9 +442,7 @@
             });
         });
         
-        // Keyboard accessibility
-        console.log('%c[Dino\'s Dogs] Simple professional website initialized.', 'color:#64748b');
-        
+        console.log('%c[Dino\'s Dogs] Beach-themed website updated with your photo.', 'color:#64748b');
         initializeTailwind();
     </script>
 </body>
