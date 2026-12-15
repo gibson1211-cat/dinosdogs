@@ -1,352 +1,958 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dino's Dawg Training | Brigantine NJ</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap');
-        
-        body {
-            font-family: 'Inter', system_ui, sans-serif;
-            background-color: #111111;
-            color: #f5f5f5;
-        }
-        
-        .gold-text {
-            color: #c5a46e;
-        }
-        
-        .section-header {
-            position: relative;
-            display: inline-block;
-        }
-        
-        .section-header:after {
-            content: '';
-            position: absolute;
-            bottom: -8px;
-            left: 0;
-            width: 60px;
-            height: 3px;
-            background: #c5a46e;
-        }
-        
-        .nav-link {
-            transition: all 0.3s ease;
-        }
-        
-        .nav-link:hover {
-            color: #c5a46e;
-        }
-        
-        .service-card {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            background-color: #1a1a1a;
-        }
-        
-        .service-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.3);
-        }
-        
-        .hero-bg {
-            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('https://picsum.photos/id/1016/2000/1200');
-            background-size: cover;
-            background-position: center;
-        }
-        
-        .gold-button {
-            background-color: #c5a46e;
-            color: #111111;
-            transition: all 0.3s ease;
-        }
-        
-        .gold-button:hover {
-            background-color: #d4b88a;
-            transform: translateY(-2px);
-        }
-        
-        .icon-circle {
-            border: 2px solid #c5a46e;
-            color: #c5a46e;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dino's Dawg Training | Brigantine NJ</title>
+  <meta name="description" content="Dino's Dawg Training in Brigantine, NJ. Paul Marrandino offers puppy training, obedience training, and nutrition guidance.">
+  <meta name="theme-color" content="#111111">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Change --gold or --ink here to retheme the whole page. */
+    :root {
+      --ink: #111111;
+      --band: #161616;
+      --panel: #1a1a1a;
+      --gold: #c5a46e;
+      --gold-hover: #d4bc8a;
+      --text: #f4f1ea;
+      --muted: #c9c2b4;
+      --faint: rgba(244, 241, 234, 0.58);
+      --line: rgba(255, 255, 255, 0.09);
+      --gold-line: rgba(197, 164, 110, 0.4);
+      --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+      --sans: "Outfit", system-ui, sans-serif;
+      --quote: "Fraunces", Georgia, serif;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 5.25rem; }
+
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection { background: var(--gold); color: var(--ink); }
+
+    :focus { outline: none; }
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    img { max-width: 100%; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    .font-display { font-family: var(--display); }
+    .font-quote { font-family: var(--quote); }
+
+    .display-xl {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(3rem, 7vw, 5.55rem);
+      line-height: 0.84;
+      letter-spacing: 0.012em;
+      text-transform: uppercase;
+    }
+
+    .display-lg {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(2.45rem, 4.6vw, 3.7rem);
+      line-height: 0.92;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .display-name {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(2.75rem, 5vw, 4.35rem);
+      line-height: 0.92;
+      letter-spacing: 0.01em;
+    }
+
+    .skip {
+      position: absolute;
+      left: 1rem;
+      top: -3.5rem;
+      z-index: 80;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--ink);
+      padding: 0.5rem 1rem;
+      font-weight: 600;
+    }
+    .skip:focus { top: 0.75rem; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 4.5rem;
+      background: rgba(17, 17, 17, 0.9);
+      backdrop-filter: blur(16px);
+      border-top: 2px solid var(--gold);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .site-header.is-scrolled {
+      background: rgba(17, 17, 17, 0.96);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .site-header .wrap {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand { display: flex; align-items: center; gap: 0.7rem; text-decoration: none; color: inherit; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 2.6rem;
+      height: 2.6rem;
+      flex: none;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      font-size: 1.05rem;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .brand:hover .brand-mark { background: var(--gold); color: var(--ink); }
+    .brand-name {
+      display: block;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.55rem;
+      line-height: 0.85;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      display: block;
+      margin-top: 0.2rem;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 0.68rem;
+      line-height: 1;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .desktop-nav { display: none; align-items: center; gap: 2rem; }
+    .nav-link {
+      position: relative;
+      color: rgba(244, 241, 234, 0.86);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -0.45rem;
+      width: 100%;
+      height: 1px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.25s ease;
+    }
+    .nav-link:hover,
+    .nav-link:focus-visible { color: var(--gold); }
+    .nav-link:hover::after,
+    .nav-link:focus-visible::after { transform: scaleX(1); }
+
+    .header-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .header-phone { display: none; }
+    @media (min-width: 640px) {
+      .header-phone { display: inline-flex; }
+    }
+    .menu-toggle {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      color: var(--text);
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+
+    @media (min-width: 1080px) {
+      .desktop-nav { display: flex; }
+      .menu-toggle { display: none; }
+      .brand-name { font-size: 1.7rem; }
+      .brand-sub { font-size: 0.74rem; letter-spacing: 0.22em; }
+    }
+
+    /* Buttons */
+    .btn {
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 3.15rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-family: var(--sans);
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-sm { min-height: 2.55rem; padding: 0.45rem 0.95rem; font-size: 0.86rem; }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .btn-gold:hover { background: var(--gold-hover); }
+    .btn-ghost {
+      background: transparent;
+      border-color: rgba(255, 255, 255, 0.28);
+      color: var(--text);
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    .link-gold {
+      color: inherit;
+      text-decoration: none;
+      background-image: linear-gradient(currentColor, currentColor);
+      background-repeat: no-repeat;
+      background-position: 0 100%;
+      background-size: 0 1px;
+      transition: color 0.2s ease, background-size 0.25s ease;
+    }
+    .link-gold:hover,
+    .link-gold:focus-visible {
+      color: var(--gold);
+      background-size: 100% 1px;
+    }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(880px 460px at 88% 42%, rgba(197, 164, 110, 0.11), transparent 62%),
+        radial-gradient(640px 380px at 0% 100%, rgba(197, 164, 110, 0.05), transparent 55%),
+        var(--ink);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      gap: 2.25rem;
+      padding: 3.25rem 0 3.75rem;
+    }
+    @media (min-width: 980px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 4.25rem;
+        align-items: center;
+        padding: 4.5rem 0 5rem;
+      }
+    }
+
+    .kicker {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .kicker-mark {
+      width: 0.45rem;
+      height: 0.45rem;
+      margin-top: 0.28rem;
+      flex: none;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    /* Photo slots
+       Drop a file at the src path (create a photos folder next to index.html)
+       and the frame fills in. Until then, the label stays visible. */
+    .frame { position: relative; }
+    .frame-outline { display: none; }
+    @media (min-width: 980px) {
+      .frame { margin: 0 1rem 1rem 0; }
+      .frame-outline {
+        display: block;
+        position: absolute;
+        z-index: 0;
+        top: 1.15rem;
+        right: -1rem;
+        bottom: -1rem;
+        left: 1.15rem;
+        border: 1px solid rgba(197, 164, 110, 0.5);
+        border-radius: 1.4rem;
+        pointer-events: none;
+      }
+    }
+
+    .photo-slot {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 1.25rem;
+      border: 1px solid var(--gold-line);
+      background-color: #141414;
+      background-image:
+        linear-gradient(165deg, rgba(197, 164, 110, 0.1), transparent 46%),
+        repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 12px);
+      transition: border-color 0.25s ease;
+    }
+    .photo-slot:hover { border-color: rgba(197, 164, 110, 0.75); }
+    .hero-photo { aspect-ratio: 4 / 5; }
+    .about-photo { aspect-ratio: 5 / 4; }
+    @media (min-width: 700px) and (max-width: 979px) {
+      .hero-photo { aspect-ratio: 16 / 9; }
+      .about-photo { aspect-ratio: 16 / 10; }
+    }
+    @media (min-width: 980px) {
+      .hero-photo,
+      .about-photo { aspect-ratio: 4 / 5; }
+    }
+
+    .photo-slot img {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transform: scale(1.01);
+      transition: opacity 0.35s ease, transform 0.6s ease;
+    }
+    .photo-slot img.is-in { opacity: 1; }
+    .photo-slot.has-photo:hover img.is-in { transform: scale(1.035); }
+    .photo-slot.has-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.42), transparent 46%);
+    }
+    .gallery-tile.has-photo::after { display: none; }
+
+    .photo-guide {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      padding: 1.5rem 1.25rem 7rem;
+      text-align: center;
+    }
+    .about-photo .photo-guide { padding: 1.5rem; }
+    .gallery-tile .photo-guide {
+      top: 0.85rem;
+      right: 0.85rem;
+      bottom: 4.6rem;
+      left: 0.85rem;
+      padding: 0.5rem;
+    }
+    .has-photo .photo-guide { display: none; }
+
+    .photo-icon {
+      display: grid;
+      place-items: center;
+      width: 2.6rem;
+      height: 2.6rem;
+      margin-bottom: 0.45rem;
+      border-radius: 999px;
+      border: 1px solid var(--gold-line);
+      color: var(--gold);
+      font-size: 0.95rem;
+    }
+    .photo-kicker {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .photo-subject {
+      max-width: 16rem;
+      font-family: var(--display);
+      font-size: clamp(1.35rem, 2vw, 1.7rem);
+      font-weight: 600;
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .photo-file {
+      margin-top: 0.2rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--gold);
+    }
+
+    .identity {
+      position: absolute;
+      z-index: 3;
+      left: 0.75rem;
+      right: 0.75rem;
+      bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      border-radius: 0.9rem;
+      border: 1px solid rgba(197, 164, 110, 0.3);
+      background: rgba(17, 17, 17, 0.82);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Sections */
+    .band {
+      background:
+        linear-gradient(180deg, rgba(197, 164, 110, 0.045), transparent 7rem),
+        var(--band);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    section[id] { scroll-margin-top: 5.25rem; }
+
+    .rule { display: block; width: 3rem; height: 2px; background: var(--gold); }
+
+    /* Services */
+    .service-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+      overflow: hidden;
+      padding: 1.6rem 1.5rem 1.4rem;
+      border-radius: 1.25rem;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .service-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(197, 164, 110, 0.35);
+      transition: background 0.25s ease, width 0.25s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(197, 164, 110, 0.5);
+      background: #1e1e1e;
+      box-shadow: 0 18px 40px -28px rgba(197, 164, 110, 0.85);
+    }
+    .service-card:hover::before { background: var(--gold); width: 3px; }
+    .service-icon {
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 999px;
+      border: 1px solid var(--gold-line);
+      color: var(--gold);
+      font-size: 1.05rem;
+      transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+    .service-card:hover .service-icon {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+    .service-title {
+      font-family: var(--display);
+      font-size: clamp(1.7rem, 2vw, 2rem);
+      font-weight: 600;
+      line-height: 0.95;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    /* About */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 2.4rem;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--gold-line);
+      background: rgba(17, 17, 17, 0.45);
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    /* Gallery */
+    .gallery-grid { display: grid; gap: 0.85rem; }
+    .gallery-tile { aspect-ratio: 16 / 10; min-height: 13.5rem; }
+    @media (min-width: 720px) {
+      .gallery-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .gallery-feature,
+      .gallery-wide { grid-column: 1 / -1; }
+      .gallery-square { aspect-ratio: 1 / 1; min-height: 0; }
+    }
+    @media (min-width: 980px) {
+      .gallery-grid {
+        grid-template-columns: 1.45fr 1fr 1fr;
+        grid-auto-rows: minmax(15.5rem, auto);
+      }
+      .gallery-feature {
+        grid-column: 1;
+        grid-row: span 2;
+        aspect-ratio: auto;
+        min-height: 100%;
+        height: 100%;
+      }
+      .gallery-wide {
+        grid-column: 2 / span 2;
+        aspect-ratio: auto;
+        min-height: 15.5rem;
+      }
+      .gallery-square { aspect-ratio: auto; min-height: 15.5rem; }
+    }
+
+    .tile-caption {
+      position: absolute;
+      z-index: 3;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      margin: 0;
+      padding: 2.4rem 1.05rem 0.9rem;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.15) 58%, transparent);
+      font-family: var(--display);
+      font-size: 1.28rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+      color: #fff;
+      transition: color 0.2s ease;
+    }
+    .photo-slot:hover .tile-caption { color: var(--gold); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      padding: 0.85rem 1.25rem 1.5rem;
+      background: #111111;
+      border-top: 2px solid var(--gold);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+    .mobile-menu.is-open { opacity: 1; visibility: visible; }
+    .menu-link {
+      display: block;
+      padding: 0.95rem 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--text);
+      font-family: var(--display);
+      font-size: 2.6rem;
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .menu-link:hover { color: var(--gold); }
+    body.menu-open { overflow: hidden; }
+
+    @media (max-width: 400px) {
+      .kicker { letter-spacing: 0.1em; font-size: 0.66rem; }
+    }
+    @media (max-width: 340px) {
+      .display-xl { font-size: 2.65rem; }
+      .brand-sub { letter-spacing: 0.12em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
-    <!-- Navbar -->
-    <nav class="bg-[#111111] border-b border-[#333333] sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="flex justify-between items-center h-20">
-                <!-- Logo -->
-                <div class="flex items-center gap-x-3">
-                    <div class="w-12 h-12 bg-[#c5a46e] rounded-full flex items-center justify-center">
-                        <i class="fa-solid fa-shield-dog text-[#111111] text-3xl"></i>
-                    </div>
-                    <div>
-                        <div class="font-bold text-3xl tracking-tighter text-white">DINO'S</div>
-                        <div class="text-sm text-[#c5a46e] -mt-1 tracking-widest">DAWG TRAINING</div>
-                    </div>
-                </div>
+  <a class="skip" href="#main">Skip to content</a>
 
-                <!-- Desktop Menu -->
-                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
-                    <a href="#about" class="nav-link text-white">About</a>
-                    <a href="#services" class="nav-link text-white">Services</a>
-                    <a href="#gallery" class="nav-link text-white">Gallery</a>
-                    <a href="#contact" class="nav-link text-white">Contact</a>
-                </div>
+  <header class="site-header">
+    <div class="wrap">
+      <a href="#top" class="brand" aria-label="Dino's Dawg Training home">
+        <span class="brand-mark" aria-hidden="true"><i class="fa-solid fa-shield-dog"></i></span>
+        <span>
+          <span class="brand-name">Dino’s</span>
+          <span class="brand-sub">Dawg Training</span>
+        </span>
+      </a>
 
-                <div class="flex items-center gap-x-4">
-                    <a href="tel:609-287-8242" 
-                       class="hidden sm:flex items-center gap-x-2 px-5 py-2.5 rounded-full border border-[#c5a46e] text-sm font-semibold text-white hover:bg-[#c5a46e] hover:text-[#111111] transition-colors">
-                        <i class="fa-solid fa-phone"></i>
-                        <span>609-287-8242</span>
-                    </a>
-                    
-                    <a href="#contact" 
-                       class="px-6 py-2.5 rounded-full gold-button text-sm font-semibold flex items-center gap-x-2">
-                        <span>Book Training</span>
-                    </a>
-                    
-                    <button id="mobile-menu-btn"
-                            class="md:hidden w-10 h-10 flex items-center justify-center text-white">
-                        <i class="fa-solid fa-bars text-xl"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#gallery">Gallery</a>
+        <a class="nav-link" href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:+16092878242" class="btn btn-ghost btn-sm header-phone">
+          <i class="fa-solid fa-phone text-[0.75rem]" aria-hidden="true"></i>
+          <span>609-287-8242</span>
+        </a>
+        <a href="#contact" class="btn btn-gold btn-sm inline-flex">
+          <span class="hidden min-[400px]:inline">Book Training</span>
+          <span class="min-[400px]:hidden">Book</span>
+        </a>
+        <button type="button" id="menu-btn" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <i class="fa-solid fa-bars text-lg" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="brand-name">Dino’s</div>
+        <div class="brand-sub">Dawg Training</div>
+      </div>
+      <button type="button" id="menu-close" class="menu-toggle" aria-label="Close menu">
+        <i class="fa-solid fa-xmark text-2xl" aria-hidden="true"></i>
+      </button>
+    </div>
+    <nav class="mt-8 flex flex-col" aria-label="Mobile">
+      <a class="menu-link" href="#about">About</a>
+      <a class="menu-link" href="#services">Services</a>
+      <a class="menu-link" href="#gallery">Gallery</a>
+      <a class="menu-link" href="#contact">Contact</a>
     </nav>
+    <div class="mt-auto">
+      <p class="mb-4 text-center text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[var(--faint)]">Brigantine, New Jersey</p>
+      <a href="tel:+16092878242" class="btn btn-gold inline-flex w-full">Call Paul: 609-287-8242</a>
+    </div>
+  </div>
 
-    <!-- Hero Section -->
-    <section class="hero-bg min-h-[90vh] flex items-center relative">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="max-w-3xl">
-                <div class="inline-flex items-center gap-x-2 bg-white/10 backdrop-blur px-4 py-1.5 rounded-full mb-6 text-sm border border-white/20">
-                    <div class="w-2 h-2 bg-[#c5a46e] rounded-full animate-pulse"></div>
-                    <span class="font-medium text-white">Now accepting new clients in Brigantine & South Jersey</span>
-                </div>
-                
-                <h1 class="text-7xl md:text-8xl font-bold tracking-tighter leading-none mb-4 text-white">
-                    DINO'S<br>
-                    <span class="text-[#c5a46e]">DAWG TRAINING</span>
-                </h1>
-                
-                <p class="text-2xl text-white/90 max-w-lg mb-8">
-                    Building better relationships between you and your dog — one step at a time.
-                </p>
-                
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="#contact" 
-                       class="inline-flex items-center justify-center px-10 py-4 rounded-2xl gold-button text-lg font-semibold">
-                        Book a Session
-                    </a>
-                    <a href="#services" 
-                       class="inline-flex items-center justify-center px-8 py-4 rounded-2xl border-2 border-white/70 text-white font-semibold text-lg hover:bg-white/10 transition-all">
-                        View Services
-                    </a>
-                </div>
-            </div>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker">
+            <span class="kicker-mark" aria-hidden="true"></span>
+            <span>Now accepting new clients in Brigantine &amp; South Jersey</span>
+          </p>
+          <h1 class="display-xl mt-5 text-white">
+            <span class="block">Dino’s</span>
+            <span class="block text-[var(--gold)]">Dawg Training</span>
+          </h1>
+          <span class="rule mt-6"></span>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-[var(--muted)]">
+            Building better relationships between you and your dog — one step at a time.
+          </p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#contact" class="btn btn-gold inline-flex w-full sm:w-auto">Book a Session</a>
+            <a href="#services" class="btn btn-ghost inline-flex w-full sm:w-auto">View Services</a>
+          </div>
         </div>
-        
-        <div class="absolute bottom-10 right-10 hidden lg:block">
-            <div class="bg-black/60 backdrop-blur p-6 rounded-2xl border border-white/10 max-w-xs">
-                <div class="flex items-center gap-x-4">
-                    <div>
-                        <div class="font-semibold text-white">Paul Marrandino</div>
-                        <div class="text-sm text-[#c5a46e]">Owner & Lead Trainer</div>
-                    </div>
-                </div>
+
+        <div class="frame">
+          <div class="frame-outline" aria-hidden="true"></div>
+          <!--
+            PHOTO: Paul with his German Shepherds.
+            Save a vertical photo as photos/hero.jpg
+            (create a folder named photos next to this file), or change src.
+          -->
+          <figure class="photo-slot hero-photo">
+            <img src="photos/hero.jpg" alt="Paul Marrandino with his German Shepherds" width="800" height="1000">
+            <div class="photo-guide" aria-hidden="true">
+              <span class="photo-icon"><i class="fa-solid fa-camera"></i></span>
+              <p class="photo-kicker">Add photo</p>
+              <p class="photo-subject">Paul with his German Shepherds</p>
+              <p class="photo-file">photos/hero.jpg</p>
             </div>
+            <figcaption class="identity">
+              <span>
+                <span class="block font-display text-[1.35rem] font-semibold uppercase leading-none tracking-wide text-white">Paul Marrandino</span>
+                <span class="mt-1.5 block text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[var(--gold)]">Owner &amp; Lead Trainer</span>
+              </span>
+              <i class="fa-solid fa-shield-dog text-xl text-[var(--gold)]" aria-hidden="true"></i>
+            </figcaption>
+          </figure>
         </div>
+      </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="services" class="max-w-7xl mx-auto px-6 py-20">
-        <div class="text-center mb-14">
-            <div class="uppercase tracking-[3px] text-xs font-semibold text-[#c5a46e]">WHAT WE OFFER</div>
-            <h2 class="text-5xl tracking-tighter font-bold text-white mt-2">Professional Dog Training</h2>
+    <section id="services" class="py-20 sm:py-24 lg:py-28">
+      <div class="wrap">
+        <div class="max-w-2xl">
+          <p class="text-[0.72rem] font-semibold uppercase tracking-[0.26em] text-[var(--gold)]">What we offer</p>
+          <h2 class="display-lg mt-3 text-white">Professional Dog Training</h2>
+          <span class="rule mt-5"></span>
         </div>
-        
-        <div class="grid md:grid-cols-3 gap-6">
-            <!-- Puppy Training -->
-            <div class="service-card p-8 rounded-3xl border border-[#333333]">
-                <div class="icon-circle w-16 h-16 rounded-full flex items-center justify-center mb-6">
-                    <i class="fa-solid fa-dog text-3xl"></i>
-                </div>
-                <h3 class="font-semibold text-2xl mb-3 text-white">Puppy Training</h3>
-                <p class="text-white/70 mb-6">Start your puppy on the right paw with house training, basic obedience, socialization, and bite inhibition.</p>
-                <div class="text-sm font-medium text-[#c5a46e]">Private in-home sessions</div>
+
+        <div class="mt-12 grid gap-5 lg:mt-14 lg:grid-cols-3 lg:gap-6">
+          <article class="service-card">
+            <div class="mb-8 flex items-start justify-between gap-4">
+              <span class="font-display text-[1.7rem] leading-none tracking-[0.08em] text-[var(--gold)]">01</span>
+              <span class="service-icon" aria-hidden="true"><i class="fa-solid fa-dog"></i></span>
             </div>
-            
-            <!-- Obedience Training -->
-            <div class="service-card p-8 rounded-3xl border border-[#333333]">
-                <div class="icon-circle w-16 h-16 rounded-full flex items-center justify-center mb-6">
-                    <i class="fa-solid fa-graduation-cap text-3xl"></i>
-                </div>
-                <h3 class="font-semibold text-2xl mb-3 text-white">Obedience Training</h3>
-                <p class="text-white/70 mb-6">Reliable recall, loose-leash walking, stay, and real-world manners your whole family can enjoy.</p>
-                <div class="text-sm font-medium text-[#c5a46e]">Custom programs for your dog</div>
+            <h3 class="service-title text-white">Puppy Training</h3>
+            <p class="mb-8 mt-4 text-[0.98rem] leading-relaxed text-[var(--muted)]">Start your puppy on the right paw with house training, basic obedience, socialization, and bite inhibition.</p>
+            <p class="mt-auto border-t border-[var(--line)] pt-4 text-sm font-semibold text-[var(--gold)]">Private in-home sessions</p>
+          </article>
+
+          <article class="service-card">
+            <div class="mb-8 flex items-start justify-between gap-4">
+              <span class="font-display text-[1.7rem] leading-none tracking-[0.08em] text-[var(--gold)]">02</span>
+              <span class="service-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
             </div>
-            
-            <!-- Nutrition -->
-            <div class="service-card p-8 rounded-3xl border border-[#333333]">
-                <div class="icon-circle w-16 h-16 rounded-full flex items-center justify-center mb-6">
-                    <i class="fa-solid fa-bowl-food text-3xl"></i>
-                </div>
-                <h3 class="font-semibold text-2xl mb-3 text-white">Nutrition Guidance</h3>
-                <p class="text-white/70 mb-6">Expert advice on proper diet and nutrition to support your dog's health, energy, and training progress.</p>
-                <div class="text-sm font-medium text-[#c5a46e]">Tailored recommendations</div>
+            <h3 class="service-title text-white">Obedience Training</h3>
+            <p class="mb-8 mt-4 text-[0.98rem] leading-relaxed text-[var(--muted)]">Reliable recall, loose-leash walking, stay, and real-world manners your whole family can enjoy.</p>
+            <p class="mt-auto border-t border-[var(--line)] pt-4 text-sm font-semibold text-[var(--gold)]">Custom programs for your dog</p>
+          </article>
+
+          <article class="service-card">
+            <div class="mb-8 flex items-start justify-between gap-4">
+              <span class="font-display text-[1.7rem] leading-none tracking-[0.08em] text-[var(--gold)]">03</span>
+              <span class="service-icon" aria-hidden="true"><i class="fa-solid fa-bowl-food"></i></span>
             </div>
+            <h3 class="service-title text-white">Nutrition Guidance</h3>
+            <p class="mb-8 mt-4 text-[0.98rem] leading-relaxed text-[var(--muted)]">Expert advice on proper diet and nutrition to support your dog’s health, energy, and training progress.</p>
+            <p class="mt-auto border-t border-[var(--line)] pt-4 text-sm font-semibold text-[var(--gold)]">Tailored recommendations</p>
+          </article>
         </div>
+      </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="bg-[#1a1a1a] py-20">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid md:grid-cols-2 gap-16 items-center">
-                <div>
-                    <div class="uppercase tracking-[3px] text-xs font-semibold text-[#c5a46e] mb-3">MEET YOUR TRAINER</div>
-                    <h2 class="text-5xl tracking-tighter font-bold text-white mb-6">Paul Marrandino</h2>
-                    
-                    <div class="prose prose-invert max-w-none text-[15px] leading-relaxed text-white/80">
-                        <p class="mb-5">Paul "Dino" brings decades of real-world experience training dogs — including police K9s and his own two German Shepherds.</p>
-                        
-                        <p>A lifelong resident of Brigantine, Paul understands the value of hard work, discipline, and building strong relationships. His approach is straightforward, effective, and family-first.</p>
-                    </div>
-                    
-                    <div class="mt-8 flex items-center gap-x-4">
-                        <div class="px-5 py-2 bg-[#111111] border border-[#c5a46e]/30 rounded-2xl text-sm flex items-center gap-x-2 text-white">
-                            <i class="fa-solid fa-shield-halved text-[#c5a46e]"></i>
-                            <span class="font-medium">Police K9 Experience</span>
-                        </div>
-                        <div class="px-5 py-2 bg-[#111111] border border-[#c5a46e]/30 rounded-2xl text-sm flex items-center gap-x-2 text-white">
-                            <i class="fa-solid fa-home text-[#c5a46e]"></i>
-                            <span class="font-medium">Local to Brigantine</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="relative">
-                    <div class="aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-[#333333]">
-                        <img src="https://picsum.photos/id/1005/900/700" alt="Paul Marrandino with his German Shepherd" class="w-full h-full object-cover">
-                    </div>
-                    <div class="absolute -bottom-5 -right-5 bg-[#111111] p-6 rounded-2xl border border-[#c5a46e]/30 max-w-[260px]">
-                        <div class="font-semibold text-white mb-1">“Paul helped us turn our reactive rescue into the calmest dog on the block.”</div>
-                        <div class="text-xs text-white/60">— The Morales Family, Brigantine</div>
-                    </div>
-                </div>
-            </div>
+    <section id="about" class="band py-20 sm:py-24 lg:py-28">
+      <div class="wrap grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <div>
+          <p class="text-[0.72rem] font-semibold uppercase tracking-[0.26em] text-[var(--gold)]">Meet your trainer</p>
+          <h2 class="display-name mt-3 text-white">Paul Marrandino</h2>
+          <span class="rule mt-5"></span>
+          <div class="mt-6 max-w-xl space-y-4 text-[1.03rem] leading-7 text-[var(--muted)]">
+            <p>Paul “Dino” brings decades of real-world experience training dogs — including police K9s and his own two German Shepherds.</p>
+            <p>A lifelong resident of Brigantine, Paul understands the value of hard work, discipline, and building strong relationships. His approach is straightforward, effective, and family-first.</p>
+          </div>
+
+          <blockquote class="mt-8 border-l-2 border-[var(--gold)] pl-5">
+            <p class="font-quote text-[1.28rem] font-medium italic leading-snug text-[var(--text)] sm:text-[1.45rem]">“Paul helped us turn our reactive rescue into the calmest dog on the block.”</p>
+            <footer class="mt-3 text-[0.75rem] font-semibold uppercase tracking-[0.14em] text-[var(--faint)]">— The Morales Family, Brigantine</footer>
+          </blockquote>
+
+          <div class="mt-8 flex flex-wrap gap-2.5">
+            <span class="badge"><i class="fa-solid fa-shield-halved text-[var(--gold)]" aria-hidden="true"></i> Police K9 Experience</span>
+            <span class="badge"><i class="fa-solid fa-house text-[var(--gold)]" aria-hidden="true"></i> Local to Brigantine</span>
+          </div>
         </div>
+
+        <figure>
+          <div class="frame">
+            <div class="frame-outline" aria-hidden="true"></div>
+            <!--
+              PHOTO: Portrait of Paul with his German Shepherds.
+              Save it as photos/paul.jpg or change src. Vertical crop works best.
+            -->
+            <div class="photo-slot about-photo">
+              <img src="photos/paul.jpg" alt="Paul Marrandino with his German Shepherd" width="800" height="1000">
+              <div class="photo-guide" aria-hidden="true">
+              <span class="photo-icon"><i class="fa-solid fa-camera"></i></span>
+              <p class="photo-kicker">Add photo</p>
+              <p class="photo-file">photos/paul.jpg</p>
+              </div>
+            </div>
+          </div>
+          <figcaption class="mt-8 text-center text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-[var(--gold)]">Paul with his German Shepherds</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <!-- Gallery -->
-    <section id="gallery" class="max-w-7xl mx-auto px-6 py-20">
-        <div class="flex justify-between items-end mb-10">
-            <div>
-                <div class="uppercase tracking-[3px] text-xs font-semibold text-[#c5a46e]">REAL RESULTS</div>
-                <h2 class="text-5xl tracking-tighter font-bold text-white">Dogs & Families We’ve Helped</h2>
-            </div>
+    <section id="gallery" class="py-20 sm:py-24 lg:py-28">
+      <div class="wrap">
+        <div class="max-w-3xl">
+          <p class="text-[0.72rem] font-semibold uppercase tracking-[0.26em] text-[var(--gold)]">Real results</p>
+          <h2 class="display-lg mt-3 text-white">Dogs &amp; Families We’ve Helped</h2>
+          <span class="rule mt-5"></span>
         </div>
-        
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div class="aspect-square rounded-3xl overflow-hidden border border-[#333333]">
-                <img src="https://picsum.photos/id/1005/600/600" alt="German Shepherd training" class="w-full h-full object-cover">
+
+        <div class="gallery-grid mt-12 lg:mt-14">
+          <!-- PHOTO: Paul training a dog. Save as photos/training.jpg — wide crop works best. -->
+          <figure class="photo-slot gallery-tile gallery-feature">
+            <img src="photos/training.jpg" alt="Paul training a dog" width="1200" height="900" loading="lazy">
+            <div class="photo-guide" aria-hidden="true">
+              <span class="photo-icon"><i class="fa-solid fa-camera"></i></span>
+              <p class="photo-kicker">Add photo</p>
+              <p class="photo-file">photos/training.jpg</p>
             </div>
-            <div class="aspect-square rounded-3xl overflow-hidden border border-[#333333]">
-                <img src="https://picsum.photos/id/201/600/600" alt="Paul training dog" class="w-full h-full object-cover">
+            <figcaption class="tile-caption">Paul training a dog</figcaption>
+          </figure>
+
+          <!-- PHOTO: German Shepherd close-up. Save as photos/shepherd.jpg -->
+          <figure class="photo-slot gallery-tile gallery-square">
+            <img src="photos/shepherd.jpg" alt="German Shepherd close up" width="800" height="800" loading="lazy">
+            <div class="photo-guide" aria-hidden="true">
+              <span class="photo-icon"><i class="fa-solid fa-camera"></i></span>
+              <p class="photo-kicker">Add photo</p>
+              <p class="photo-file">photos/shepherd.jpg</p>
             </div>
-            <div class="aspect-square rounded-3xl overflow-hidden border border-[#333333]">
-                <img src="https://picsum.photos/id/1011/600/600" alt="Happy dog with family" class="w-full h-full object-cover">
+            <figcaption class="tile-caption">German Shepherd close-up</figcaption>
+          </figure>
+
+          <!-- PHOTO: A happy dog with their family. Save as photos/family.jpg -->
+          <figure class="photo-slot gallery-tile gallery-square">
+            <img src="photos/family.jpg" alt="Happy dog with family" width="800" height="800" loading="lazy">
+            <div class="photo-guide" aria-hidden="true">
+              <span class="photo-icon"><i class="fa-solid fa-camera"></i></span>
+              <p class="photo-kicker">Add photo</p>
+              <p class="photo-file">photos/family.jpg</p>
             </div>
-            <div class="aspect-square rounded-3xl overflow-hidden border border-[#333333]">
-                <img src="https://picsum.photos/id/251/600/600" alt="German Shepherd close up" class="w-full h-full object-cover">
+            <figcaption class="tile-caption">Happy dog with family</figcaption>
+          </figure>
+
+          <!-- PHOTO: German Shepherd in training. Save as photos/session.jpg — wide crop works best. -->
+          <figure class="photo-slot gallery-tile gallery-wide">
+            <img src="photos/session.jpg" alt="German Shepherd training" width="1200" height="800" loading="lazy">
+            <div class="photo-guide" aria-hidden="true">
+              <span class="photo-icon"><i class="fa-solid fa-camera"></i></span>
+              <p class="photo-kicker">Add photo</p>
+              <p class="photo-file">photos/session.jpg</p>
             </div>
+            <figcaption class="tile-caption">German Shepherd training</figcaption>
+          </figure>
         </div>
+      </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="bg-[#1a1a1a] py-20">
-        <div class="max-w-4xl mx-auto px-6 text-center">
-            <div class="uppercase tracking-[3px] text-xs font-semibold text-[#c5a46e] mb-3">LET'S GET STARTED</div>
-            <h2 class="text-5xl tracking-tighter font-bold text-white mb-4">Ready to train your dog?</h2>
-            <p class="text-xl text-white/70 mb-10 max-w-md mx-auto">Call or message Paul directly. He personally handles every client.</p>
-            
-            <div class="bg-[#111111] border border-[#333333] rounded-3xl p-10 md:p-14">
-                <div class="grid md:grid-cols-2 gap-y-8 text-left">
-                    <div>
-                        <div class="text-sm text-[#c5a46e] font-medium mb-1">CALL OR TEXT</div>
-                        <a href="tel:6092878242" class="text-4xl font-semibold tracking-tighter text-white hover:text-[#c5a46e]">609-287-8242</a>
-                    </div>
-                    
-                    <div>
-                        <div class="text-sm text-[#c5a46e] font-medium mb-1">EMAIL</div>
-                        <a href="mailto:dinosdawgtrainer@gmail.com" class="text-2xl font-semibold text-white hover:text-[#c5a46e]">dinosdawgtrainer@gmail.com</a>
-                    </div>
-                </div>
-                
-                <div class="mt-8 pt-8 border-t border-[#333333] flex flex-col md:flex-row justify-between items-center gap-y-4 text-sm">
-                    <div class="text-white/70">Brigantine, New Jersey • Serving South Jersey</div>
-                    <div>
-                        <a href="#" class="text-[#c5a46e] hover:underline">www.dinosdawgtrainer.com</a>
-                    </div>
-                </div>
+    <section id="contact" class="band py-20 sm:py-24 lg:py-28">
+      <div class="wrap">
+        <div class="mx-auto max-w-3xl text-center">
+          <p class="text-[0.72rem] font-semibold uppercase tracking-[0.26em] text-[var(--gold)]">Let’s get started</p>
+          <h2 class="display-lg mt-3 text-white">Ready to train your dog?</h2>
+          <span class="rule mx-auto mt-5"></span>
+          <p class="mx-auto mt-6 max-w-md text-lg leading-relaxed text-[var(--muted)]">Call or message Paul directly. He personally handles every client.</p>
+
+          <div class="mt-10 rounded-[1.5rem] border border-[var(--line)] bg-[var(--ink)] px-5 py-7 text-left sm:px-10 sm:py-11">
+            <div class="grid gap-8 md:grid-cols-2 md:gap-0">
+              <div class="md:border-r md:border-[var(--line)] md:pr-10">
+                <p class="text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">Call or text</p>
+                <a href="tel:+16092878242" class="link-gold mt-3 block font-display text-[clamp(2.05rem,4.4vw,2.85rem)] font-semibold leading-none tracking-wide text-white">609-287-8242</a>
+              </div>
+              <div class="min-w-0 md:pl-10">
+                <p class="text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-[var(--gold)]">Email</p>
+                <a href="mailto:dinosdawgtrainer@gmail.com" class="link-gold mt-3 block break-words text-xl font-semibold leading-snug text-white sm:text-[1.35rem]">dinosdawgtrainer@gmail.com</a>
+              </div>
             </div>
-            
-            <div class="mt-8 text-sm text-white/50">
-                TRAIN. NURTURE. PLAY. REPEAT.
+            <div class="mt-8 flex flex-col gap-3 border-t border-[var(--line)] pt-6 text-sm text-[var(--faint)] sm:flex-row sm:items-center sm:justify-between">
+              <p class="flex items-start gap-2 sm:items-center">
+                <i class="fa-solid fa-location-dot mt-1 text-[var(--gold)] sm:mt-0" aria-hidden="true"></i>
+                <span>Brigantine, New Jersey • Serving South Jersey</span>
+              </p>
+              <a href="https://www.dinosdawgtrainer.com" class="link-gold font-medium text-[var(--gold)]">www.dinosdawgtrainer.com</a>
             </div>
+          </div>
+
+          <p class="mt-8 text-[0.75rem] font-semibold uppercase tracking-[0.28em] text-[var(--gold)]">Train. Nurture. Play. Repeat.</p>
         </div>
+      </div>
     </section>
+  </main>
 
-    <!-- Footer -->
-    <footer class="bg-[#111111] border-t border-[#333333] py-8">
-        <div class="max-w-7xl mx-auto px-6 text-center text-sm text-white/60">
-            © 2026 Dino's Dawg Training • Brigantine, NJ • All Rights Reserved
-        </div>
-    </footer>
+  <footer class="border-t border-[var(--gold-line)] py-8">
+    <div class="wrap text-center text-sm tracking-wide text-[var(--faint)]">
+      © 2026 Dino’s Dawg Training • Brigantine, NJ • All Rights Reserved
+    </div>
+  </footer>
 
-    <script>
-        // Mobile menu
-        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
-            const menu = document.createElement('div');
-            menu.className = 'fixed inset-0 bg-black/95 z-[100] flex flex-col p-8 text-white';
-            menu.innerHTML = `
-                <div class="flex justify-between items-center mb-10">
-                    <div>
-                        <div class="font-bold text-3xl tracking-tighter">DINO'S</div>
-                        <div class="text-[#c5a46e] text-sm -mt-1 tracking-widest">DAWG TRAINING</div>
-                    </div>
-                    <button class="text-4xl">&times;</button>
-                </div>
-                <div class="flex flex-col text-3xl gap-y-6 font-light">
-                    <a href="#about" class="hover:text-[#c5a46e]">About Paul</a>
-                    <a href="#services" class="hover:text-[#c5a46e]">Services</a>
-                    <a href="#gallery" class="hover:text-[#c5a46e]">Gallery</a>
-                    <a href="#contact" class="hover:text-[#c5a46e]">Contact</a>
-                </div>
-                <div class="mt-auto pt-10">
-                    <a href="tel:6092878242" class="block text-center py-4 border border-[#c5a46e] rounded-2xl text-[#c5a46e]">Call Paul: 609-287-8242</a>
-                </div>
-            `;
-            document.body.appendChild(menu);
-            
-            menu.querySelector('button').onclick = () => menu.remove();
-            menu.querySelectorAll('a').forEach(a => a.onclick = () => menu.remove());
-        });
-        
-        // Smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    e.preventDefault();
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-    </script>
+  <script>
+    (function () {
+      var header = document.querySelector(".site-header");
+      var menuBtn = document.getElementById("menu-btn");
+      var menu = document.getElementById("mobile-menu");
+      var closeBtn = document.getElementById("menu-close");
+      var main = document.querySelector("main");
+      var footer = document.querySelector("footer");
+
+      function setMenu(open, restoreFocus) {
+        menu.classList.toggle("is-open", open);
+        menu.setAttribute("aria-hidden", open ? "false" : "true");
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        document.body.classList.toggle("menu-open", open);
+        header.inert = open;
+        main.inert = open;
+        footer.inert = open;
+        if (open) closeBtn.focus();
+        else if (restoreFocus) menuBtn.focus();
+      }
+
+      menuBtn.addEventListener("click", function () { setMenu(true); });
+      closeBtn.addEventListener("click", function () { setMenu(false, true); });
+      menu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () { setMenu(false, false); });
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && menu.classList.contains("is-open")) setMenu(false, true);
+      });
+
+      window.addEventListener("scroll", function () {
+        header.classList.toggle("is-scrolled", window.scrollY > 8);
+      }, { passive: true });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth >= 1080 && menu.classList.contains("is-open")) setMenu(false);
+      });
+
+      document.querySelectorAll(".photo-slot img").forEach(function (img) {
+        function show() {
+          img.classList.add("is-in");
+          var slot = img.closest(".photo-slot");
+          if (slot) slot.classList.add("has-photo");
+        }
+        if (img.complete && img.naturalWidth > 0) show();
+        else {
+          img.addEventListener("load", show);
+          img.addEventListener("error", function () { img.remove(); });
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
